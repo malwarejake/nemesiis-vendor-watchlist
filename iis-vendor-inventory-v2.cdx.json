@@ -1,0 +1,5420 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:fefc1f2e-ef36-4152-b2a8-d951d7822b9f",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-12-09T00:00:00Z",
+    "properties": [
+      {
+        "name": "iis-inventory:assessment-date",
+        "value": "2026-12-09"
+      },
+      {
+        "name": "iis-inventory:purpose",
+        "value": "Help clients search contracts, CMDBs and other sources for software that depends on IIS, ranked for CVE-2026-142748 (NemesIIS). This is a product catalog, not an asset list."
+      },
+      {
+        "name": "iis-inventory:scope",
+        "value": "Public evidence about full Microsoft Internet Information Services in the named deployment. This catalog describes product roles and configurations, not installed assets. Round 1 coverage only."
+      },
+      {
+        "name": "iis-inventory:cve",
+        "value": "CVE-2026-142748, NemesIIS. CVSS 3.1 score 9.8. Flaw is in ASP.NET runtime compilation on .NET Framework 3.5 and 4.6.2 to 4.8.1. Fixed by the December 8, 2026 .NET Framework update. Exploitation in the wild reported on December 9, 2026. Several sources report CISA KEV listing on December 9, 2026. Verify at CISA."
+      },
+      {
+        "name": "iis-inventory:related-cve",
+        "value": "CVE-2026-145705, IIS2Bleed. HTTP.sys information disclosure rated 7.5 by Microsoft. Researchers chained it to RCE on IIS. Out of scope for this file. Affects HTTP.sys hosts beyond IIS."
+      },
+      {
+        "name": "iis-inventory:state-definition",
+        "value": "affected means vendor documentation confirms IIS use or an IIS setup dependency within the named scope. in_triage means the evidence is anecdotal, partner-only, or does not mention IIS. The iis-inventory:state property is present on every assessment. The native analysis.state field is set only for in_triage. Records with state affected carry affects.versions.status affected and analysis.response update."
+      },
+      {
+        "name": "iis-inventory:nemesiis-priority-definition",
+        "value": "P1: vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application. Check these hosts first. P2: IIS is documented as required, ASP.NET feature not stated in the retrieved text. Check the host. P3: IIS is optional or proxy-only, or the installer feature list excludes ASP.NET. Lower, still check the host. P4: anecdotal, partner-only, or no IIS mention. Triage."
+      },
+      {
+        "name": "iis-inventory:evidence-tier-definition",
+        "value": "1: vendor install or prerequisite documentation requires IIS. 2: vendor documentation supports IIS as an optional host or proxy. 3: vendor documentation or marketing shows IIS handled by the installer. 4: forum, partner or third-party report."
+      },
+      {
+        "name": "iis-inventory:host-check",
+        "value": "A product on this list is only exposed if the host runs IIS with ASP.NET on .NET Framework and lacks the December 8, 2026 update. Confirm the ASP.NET IIS feature and .NET Framework build on each host."
+      },
+      {
+        "name": "iis-inventory:categories-researched-round-1",
+        "value": "Microsoft first party (partial), managed file transfer (partial), IT management and monitoring (partial), identity and privileged access (partial), .NET CMS and e-commerce, reporting components, document management (partial), ICS and building automation (partial), engineering and PLM (partial), ERP (partial)."
+      },
+      {
+        "name": "iis-inventory:categories-pending",
+        "value": "AD CS web enrollment and NDES, SCOM and Service Manager web consoles, BizTalk, Skype for Business, Duo and RSA IIS agents, BeyondTrust, WhatsUp Gold, Commvault, M-Files, DocuWare, iManage, Relativity, ProjectWise, Teamcenter, AVEVA, Siemens WinCC, Rockwell FactoryTalk, GE Proficy, Sage, Infor ERP, CISA KEV sweep."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "platform",
+      "bom-ref": "platform-microsoft-iis",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Internet Information Services (IIS)",
+      "description": "Windows web server role. Per Microsoft, CVE-2026-142748 sits in the .NET Framework ASP.NET code that IIS hosts, not in IIS itself.",
+      "externalReferences": [
+        {
+          "type": "advisories",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "framework-aspnet-framework-systemweb",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "ASP.NET (System.Web) on .NET Framework",
+      "description": "Classic ASP.NET. ASP.NET Core on .NET 5 and later is not affected.",
+      "externalReferences": [
+        {
+          "type": "advisories",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-autodesk-vault-server",
+      "supplier": {
+        "name": "Autodesk"
+      },
+      "name": "Vault Server",
+      "version": "2026",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Vault-Install/files/GUID-ECD4A36F-582C-4413-A990-2989787FB6DD.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Autodesk Data Management Server; ADMS"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-citrix-storefront",
+      "supplier": {
+        "name": "Citrix"
+      },
+      "name": "StoreFront",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.citrix.com/en-us/storefront/current-release/storefront%E2%84%A2-current-release.pdf#page=366"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.citrix.com/en-us/storefront/1912-ltsr/install-standard/system-requirements"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.citrix.com/de-de/storefront/current-release/get-started/system-requirements"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-claris-filemaker-server-windows",
+      "supplier": {
+        "name": "Claris"
+      },
+      "name": "FileMaker Server (Windows)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.claris.com/en/server-installation-configuration-guide/content/enabling-iis-windows.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-esri-arcgis-web-adaptor-iis",
+      "supplier": {
+        "name": "Esri"
+      },
+      "name": "ArcGIS Web Adaptor (IIS)",
+      "version": "12.0",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://enterprise.arcgis.com/en/web-adaptor/12.0/install/iis/automatically-enable-iis-components.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.fairfaxcounty.gov/mercator/help/en/web-adaptor/10.9.1/install/iis/enable-iis-2016-components-server.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.fairfaxcounty.gov/gisint1/help/en/web-adaptor/latest/install/iis/enable-iis-2012-components-server.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "ArcGIS Enterprise"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-ivanti-endpoint-security-server",
+      "supplier": {
+        "name": "Ivanti"
+      },
+      "name": "Endpoint Security server",
+      "version": "8.6",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.ivanti.com/ht/help/en_US/IES/86/Server-Install/software-requirements.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-ivanti-workspace-control-management-portal",
+      "supplier": {
+        "name": "Ivanti"
+      },
+      "name": "Workspace Control Management Portal",
+      "version": "2024",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.ivanti.com/res/help/en_US/IWC/2024/API/Content/Prerequisites.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-ivanti-user-workspace-manager-server-products",
+      "supplier": {
+        "name": "Ivanti"
+      },
+      "name": "User Workspace Manager server products",
+      "version": "2025",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.ivanti.com/ap/help/en_US/dtn/2025/Content/Install%20and%20Configure/Prerequisites.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-dynamics-365-business-central-web-server-components",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Dynamics 365 Business Central Web Server components",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/deployment/configure-iis"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-exchange-server-mailbox-role",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Exchange Server Mailbox role",
+      "version": "Subscription Edition",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/exchange/plan-and-deploy/prerequisites"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-sharepoint-server",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "SharePoint Server",
+      "version": "Subscription Edition",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/sharepoint/install/software-requirements-for-sharepoint-servers-for-sharepoint-server-subscription-edition"
+        },
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/en-us/sharepoint/administration/change-web-application-bindings"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-windows-server-update-services-server-role",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Windows Server Update Services server role",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/1-install-the-wsus-server-role?tabs=server-manager"
+        },
+        {
+          "type": "documentation",
+          "url": "https://ethiack.com/info-hub/research/nemesiis-cve-2026-142748"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-progress-corticon-server-for-net-web-services",
+      "supplier": {
+        "name": "Progress"
+      },
+      "name": "Corticon Server for .NET web services",
+      "version": "7.1",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.progress.com/bundle/corticon-web-services-7-1/page/topics/web-services/web-services-on-.net.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-solarwinds-engineer-s-toolset-for-the-web",
+      "supplier": {
+        "name": "SolarWinds"
+      },
+      "name": "Engineer's Toolset for the Web",
+      "version": "2026.4",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/ets-web/content/system_requirements/ets-web_2026-4_system_requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "SolarWinds Platform; Orion"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-solarwinds-storage-resource-monitor",
+      "supplier": {
+        "name": "SolarWinds"
+      },
+      "name": "Storage Resource Monitor",
+      "version": "2023.2",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/srm/content/system_requirements/srm_2023-2_system_requirements.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/srm/content/system_requirements/srm_2024-1_system_requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "SolarWinds Platform; Orion"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-lansweeper-lansweeper-classic-web-console",
+      "supplier": {
+        "name": "Lansweeper"
+      },
+      "name": "Lansweeper Classic web console",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.lansweeper.com/classic/docs/install-iis-internet-information-services"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-sap-crystal-reports-server-oem-edition-unmanaged-report-application-server",
+      "supplier": {
+        "name": "SAP"
+      },
+      "name": "Crystal Reports Server, OEM edition (unmanaged Report Application Server)",
+      "version": "2025",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.sap.com/doc/e0c09430b6f5423d8b5b50e5aa0bf89e/2025/en-US/5535cfc84a2d42f4ba14e2c106fba10a.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-grafana-labs-grafana-behind-an-iis-reverse-proxy",
+      "supplier": {
+        "name": "Grafana Labs"
+      },
+      "name": "Grafana behind an IIS reverse proxy",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://grafana.com/tutorials/iis/"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-jetbrains-teamcity-on-premises-behind-an-iis-reverse-proxy",
+      "supplier": {
+        "name": "JetBrains"
+      },
+      "name": "TeamCity On-Premises behind an IIS reverse proxy",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://support.jetbrains.com/hc/en-us/articles/40039612374290-Artifact-publishing-fails-when-IIS-is-used-as-a-reverse-proxy"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-epicor-epicor-erp-application-server",
+      "supplier": {
+        "name": "Epicor"
+      },
+      "name": "Epicor ERP application server",
+      "version": "10",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://www.epiusers.help/t/the-server-is-not-responding-error-cannot-connect-to-application-server/114197"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Epicor Kinetic"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-elastic-kibana-behind-an-iis-reverse-proxy",
+      "supplier": {
+        "name": "Elastic"
+      },
+      "name": "Kibana behind an IIS reverse proxy",
+      "version": "7.15",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://discuss.elastic.co/t/kibana-standard-security-and-reverse-proxy-requires-login-multiple-times/286404"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-office-online-server",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Office Online Server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/officeonlineserver/deploy-office-online-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Office Web Apps Server"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-dynamics-gp-web-components",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Dynamics GP Web Components",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/en-us/dynamics-gp/web-components/prerequisite-software"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-configuration-manager-iis-site-system-roles",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Configuration Manager IIS site system roles",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://learn.microsoft.com/en-nz/intune/configmgr/core/plan-design/network/prepare-windows-servers"
+        },
+        {
+          "type": "documentation",
+          "url": "https://technet.microsoft.com/library/mt426625.aspx"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "SCCM; MECM; ConfigMgr"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-progress-moveit-transfer",
+      "supplier": {
+        "name": "Progress"
+      },
+      "name": "MOVEit Transfer",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.ipswitch.com/MOVEit/Transfer2019_1/ReleaseNotes/en/49302.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.progress.com/bundle/moveit-transfer-release-notes-2026/page/System-Requirements.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Ipswitch MOVEit; MOVEit DMZ"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-progress-ws-ftp-server",
+      "supplier": {
+        "name": "Progress"
+      },
+      "name": "WS_FTP Server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://Progress.com/resources/papers/ws-ftp-server-data-sheet"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.progress.com/bundle/wsftp-server-release-notes-2025/page/Software-Requirements.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Ipswitch WS_FTP"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-veeam-backup-enterprise-manager-windows",
+      "supplier": {
+        "name": "Veeam"
+      },
+      "name": "Backup Enterprise Manager (Windows)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://helpcenter.veeam.com/docs/backup/em/system_requirements.html?ver=100"
+        },
+        {
+          "type": "documentation",
+          "url": "https://helpcenter.veeam.com/docs/backup/em/system_requirements.html"
+        },
+        {
+          "type": "documentation",
+          "url": "https://helpcenter.veeam.com/docs/backup/em/em_components.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Veeam Backup & Replication Enterprise Manager"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-connectwise-automate-server",
+      "supplier": {
+        "name": "ConnectWise"
+      },
+      "name": "Automate server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.connectwise.com/ConnectWise_Automate/ConnectWise_Automate_Documentation/020/010/030"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-kaseya-vsa-9-server",
+      "supplier": {
+        "name": "Kaseya"
+      },
+      "name": "VSA server (9.x)",
+      "version": "9",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.vsa9.kaseya.com/help/Content/VSA/install/10450.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-delinea-secret-server-on-premises",
+      "supplier": {
+        "name": "Delinea"
+      },
+      "name": "Secret Server (on-premises)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.delinea.com/online-help/secret-server/setup/system-requirements/index.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.delinea.com/online-help/secret-server-11-7-x/setup/installation/iis/iis-install-manual/index.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-sitecore-experience-platform",
+      "supplier": {
+        "name": "Sitecore"
+      },
+      "name": "Experience Platform (XP 10.x)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://doc.sitecore.com/xp/en/developers/105/guides/quick-installation-guide-for-a-developer-workstation/server-requirements.md"
+        },
+        {
+          "type": "documentation",
+          "url": "https://doc.sitecore.com/xp/en/developers/105/guides/installation-guide-for-the-xp-scaled-topology/server-requirements.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-umbraco-cms-7-and-8",
+      "supplier": {
+        "name": "Umbraco"
+      },
+      "name": "Umbraco CMS 7.x and 8.x (ASP.NET Framework)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://our.umbraco.com/DOCUMENTATION/Fundamentals/Setup/Requirements/"
+        },
+        {
+          "type": "documentation",
+          "url": "https://umbraco.com/knowledge-base/umbraco-hosting/"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-kentico-cms-9-to-12",
+      "supplier": {
+        "name": "Kentico"
+      },
+      "name": "Kentico CMS 9 to 12",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.kentico.com/k12/installation/system-requirements/configuring-iis-for-the-installation-of-kentico"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.kentico.com/k9/installation/server-and-hosting-requirements/configuring-iis-for-the-installation-of-kentico"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Kentico Xperience"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-progress-sitefinity-cms",
+      "supplier": {
+        "name": "Progress"
+      },
+      "name": "Sitefinity CMS",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://www.progress.com/support/sitefinity-system-requirements"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-dnn-platform",
+      "supplier": {
+        "name": "DNN Community"
+      },
+      "name": "DNN Platform",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.dnncommunity.org/content/getting-started/setup/requirements/index.html"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.dnnsoftware.com/wiki/dotnetnuke-installation-prerequisites-work-in-progress"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "DotNetNuke; DNN Evoq"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-telerik-report-server-net-framework",
+      "supplier": {
+        "name": "Progress"
+      },
+      "name": "Telerik Report Server (.NET Framework edition)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.telerik.com/report-server/implementer-guide/setup/system-requirements"
+        },
+        {
+          "type": "documentation",
+          "url": "https://feedback.telerik.com/report-server/1356924-setup-failed-to-automatically-configure-iis-make-sure-asp-net-asp-net45-features-are-installed"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-devexpress-report-and-dashboard-server",
+      "supplier": {
+        "name": "DevExpress"
+      },
+      "name": "Report and Dashboard Server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.devexpress.com/ReportServer/15366/product-information/system-requirements"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-laserfiche-web-components",
+      "supplier": {
+        "name": "Laserfiche"
+      },
+      "name": "Laserfiche web components (Forms, Web Client, Workflow, Quick Fields Server)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://doc.laserfiche.com/laserfiche.documentation/12/userguide/en-us/content/install-forms-iis-components.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://doc.laserfiche.com/laserfiche.documentation/12/userguide/en-us/content/install-repository-web-client.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://doc.laserfiche.com/laserfiche.documentation/12/userguide/en-us/content/install-lfqf-software-requirements.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-hyland-onbase-web-and-application-server",
+      "supplier": {
+        "name": "Hyland"
+      },
+      "name": "OnBase Web Server and Application Server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://support.hyland.com/r/OnBase/Installation-Requirements/Foundation-23.1/Installation-Requirements/Application-Server/Notes-on-Dedicated-Server-Hardware"
+        },
+        {
+          "type": "documentation",
+          "url": "https://support.hyland.com/r/OnBase/Application-Server/English/Foundation-22.1/Application-Server/64-Bit-Application-Server-Installation/Overview"
+        },
+        {
+          "type": "documentation",
+          "url": "https://support.hyland.com/r/OnBase/Application-Server/English/Foundation-22.1/Application-Server/32-Bit-Application-Server-Installation/Requirements/Microsoft-.NET-Framework-Installation"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-keyfactor-acme-server",
+      "supplier": {
+        "name": "Keyfactor"
+      },
+      "name": "ACME server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://software.keyfactor.com/Guides/ACME/Content/ACME/Install-IIS.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-genesys-cic-web-administration",
+      "supplier": {
+        "name": "Genesys"
+      },
+      "name": "Customer Interaction Center web administration",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.genesys.com/cic/mergedProjects/wh_tr/mergedProjects/wh_tr_web_administrator/desktop/win2016_install_iis_and_asp.net_modules.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-oracle-opera-5",
+      "supplier": {
+        "name": "Oracle"
+      },
+      "name": "OPERA 5 property management",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.oracle.com/cd/E53533_01/opera_5_5_1_0_core_help/installing_the_IIS_web_server.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-oracle-epm-data-relationship-management",
+      "supplier": {
+        "name": "Oracle"
+      },
+      "name": "EPM System Data Relationship Management",
+      "version": "11.1.2",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.oracle.com/cd/E36352_01/epm.1112/epm_install_start_here_11121/ch06s03s02.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-oracle-health-sciences-crf-submit",
+      "supplier": {
+        "name": "Oracle"
+      },
+      "name": "Health Sciences CRF Submit servers",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.oracle.com/health-sciences/crfs-621/system-requirements/217813.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-ivanti-automation-web-server",
+      "supplier": {
+        "name": "Ivanti"
+      },
+      "name": "Automation web server components",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.ivanti.com/res/help/en_US/IA/2022/GS/GettingStarted/IA/Software.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://help.ivanti.com/res/help/en_US/IA/2024/GS/GettingStarted/IA/Software.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-sophos-safeguard-enterprise-server",
+      "supplier": {
+        "name": "Sophos"
+      },
+      "name": "SafeGuard Enterprise server",
+      "version": "8.3",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.sophos.com/esg/sgn/8-3/admin/en-us/esg/SafeGuard-Enterprise/concepts/Installation_prerequisistes.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-infor-optiva-server",
+      "supplier": {
+        "name": "Infor"
+      },
+      "name": "Optiva server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.infor.com/csplmproc/2023.x/en-us/optolh/optig/dmv1585847548744.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-johnson-controls-metasys-server-software",
+      "supplier": {
+        "name": "Johnson Controls"
+      },
+      "name": "Metasys server software",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.johnsoncontrols.com/bas/r/Metasys/en-US/NAE85-Installation-and-Upgrade-Guide/11.0/Appendix-Windows-features-needed-by-the-software"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-nintex-k2",
+      "supplier": {
+        "name": "Nintex"
+      },
+      "name": "K2 and Nintex Automation (on-premises)",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://help.nintex.com/en-US/k2five/icg/5.3/Content/Plan/WinSvrRolesFeatures.htm"
+        },
+        {
+          "type": "documentation",
+          "url": "https://help.nintex.com/en-US/nintexautomation/icg/5.8/Content/Plan/WinSvrRolesFeatures.htm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-bentley-assetwise-connect-edition",
+      "supplier": {
+        "name": "Bentley"
+      },
+      "name": "AssetWise CONNECT Edition",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.bentley.com/LiveContent/web/AssetWise%20CONNECT%20Edition%20Implementation%20Guide%20WebHelp-v2/en/GUID-9131F005-126A-460B-BBC1-162D2CEFFA99.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-hyland-web-vna",
+      "supplier": {
+        "name": "Hyland"
+      },
+      "name": "Web VNA",
+      "version": "1.5",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.hyland.com/WVNA/en_US/1.5/Print/Web_VNA_Technical_Specifications_1.5.x.pdf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Acuo; PACSgear"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-solarwinds-enterprise-operations-console",
+      "supplier": {
+        "name": "SolarWinds"
+      },
+      "name": "Enterprise Operations Console",
+      "version": "2023.2",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/eoc/content/system_requirements/eoc_2023-2_system_requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "SolarWinds Platform; Orion"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-cyberark-password-vault-web-access",
+      "supplier": {
+        "name": "CyberArk"
+      },
+      "name": "Password Vault Web Access (PVWA)",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://nshielddocs.entrust.com/interops-docs/cyberark-pas/cyberark-deployment.html"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-optimizely-cms-11-and-earlier",
+      "supplier": {
+        "name": "Optimizely"
+      },
+      "name": "CMS 11 and earlier (ASP.NET WebForms)",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://docs.developers.optimizely.com/content-management-system/v11.0.0-cms/docs/system-requirements-for-optimizely"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "EPiServer"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-microsoft-remote-desktop-web-access",
+      "supplier": {
+        "name": "Microsoft"
+      },
+      "name": "Remote Desktop Web Access role",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://ethiack.com/info-hub/research/nemesiis-cve-2026-142748"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "RD Web; RDWeb"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "platform-microsoft-iis",
+      "dependsOn": []
+    },
+    {
+      "ref": "framework-aspnet-framework-systemweb",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-autodesk-vault-server",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-citrix-storefront",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-claris-filemaker-server-windows",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-esri-arcgis-web-adaptor-iis",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-ivanti-endpoint-security-server",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-ivanti-workspace-control-management-portal",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-ivanti-user-workspace-manager-server-products",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-microsoft-dynamics-365-business-central-web-server-components",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-microsoft-exchange-server-mailbox-role",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-microsoft-sharepoint-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-microsoft-windows-server-update-services-server-role",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-progress-corticon-server-for-net-web-services",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-solarwinds-engineer-s-toolset-for-the-web",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-solarwinds-storage-resource-monitor",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-lansweeper-lansweeper-classic-web-console",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-sap-crystal-reports-server-oem-edition-unmanaged-report-application-server",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-grafana-labs-grafana-behind-an-iis-reverse-proxy",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-jetbrains-teamcity-on-premises-behind-an-iis-reverse-proxy",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-microsoft-office-online-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-microsoft-dynamics-gp-web-components",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-microsoft-configuration-manager-iis-site-system-roles",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-progress-moveit-transfer",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-progress-ws-ftp-server",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-veeam-backup-enterprise-manager-windows",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-connectwise-automate-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-kaseya-vsa-9-server",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-delinea-secret-server-on-premises",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-sitecore-experience-platform",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-umbraco-cms-7-and-8",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-kentico-cms-9-to-12",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-progress-sitefinity-cms",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-dnn-platform",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-telerik-report-server-net-framework",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-devexpress-report-and-dashboard-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-laserfiche-web-components",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-hyland-onbase-web-and-application-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-keyfactor-acme-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-genesys-cic-web-administration",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-oracle-opera-5",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-oracle-epm-data-relationship-management",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-oracle-health-sciences-crf-submit",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-ivanti-automation-web-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-sophos-safeguard-enterprise-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-infor-optiva-server",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-johnson-controls-metasys-server-software",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-nintex-k2",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-bentley-assetwise-connect-edition",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-hyland-web-vna",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-solarwinds-enterprise-operations-console",
+      "dependsOn": [
+        "platform-microsoft-iis"
+      ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-aspnet-framework-platform",
+      "analysis": {
+        "detail": "The flaw is in classic ASP.NET on .NET Framework 3.5 and 4.6.2 to 4.8.1 on supported Windows 10, Windows 11 and Windows Server 2016 to 2025. It is reachable on a stock IIS site with ASP.NET enabled. Fixed builds include 4.8.4813.0 (.NET Framework 4.8) and 4.8.9366.0 (4.8.1). The fix is a host patch, not a product patch. ASP.NET Core on .NET 5 and later is not affected.",
+        "response": [
+          "update"
+        ],
+        "lastUpdated": "2026-12-09T00:00:00Z"
+      },
+      "affects": [
+        {
+          "ref": "framework-aspnet-framework-systemweb",
+          "versions": [
+            {
+              "version": "3.5",
+              "status": "affected"
+            },
+            {
+              "version": "4.6.2 to 4.7.2",
+              "status": "affected"
+            },
+            {
+              "version": "4.8",
+              "status": "affected"
+            },
+            {
+              "version": "4.8.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Microsoft Security Update Guide",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+        },
+        {
+          "title": "CERT-EU Security Advisory 2026-024",
+          "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"
+        },
+        {
+          "title": "Wiz technical analysis",
+          "url": "https://www.wiz.io/blog/cve-2026-142748-asp-net-framework-remote-code-execution-vulnerability"
+        },
+        {
+          "title": "Huntress exploitation report",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-autodesk-vault-server",
+      "analysis": {
+        "detail": "Vault Server requires IIS. Setup checks the server for IIS before installing Vault, so IIS is an install dependency. The retrieved page does not name the ASP.NET IIS feature. Check the Vault server host for ASP.NET.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-autodesk-vault-server",
+          "versions": [
+            {
+              "version": "2026",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Vault-Install/files/GUID-ECD4A36F-582C-4413-A990-2989787FB6DD.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-citrix-storefront",
+      "analysis": {
+        "detail": "The StoreFront installer enables the IIS role services and creates application pools. IIS is an install dependency on the StoreFront server. Citrix lists the ASP.NET 4.x IIS feature (Web-Asp-Net45) among the required features. Newer StoreFront releases also need modern .NET, but the ASP.NET Framework features are still listed.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-citrix-storefront"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.citrix.com/en-us/storefront/current-release/storefront%E2%84%A2-current-release.pdf#page=366"
+        },
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.citrix.com/en-us/storefront/1912-ltsr/install-standard/system-requirements"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.citrix.com/de-de/storefront/current-release/get-started/system-requirements"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "enabled_by_installer"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-claris-filemaker-server-windows",
+      "analysis": {
+        "detail": "Primary and secondary Windows servers require IIS. Setup enables IIS when needed, adds the ARR extension if missing, and creates the FileMaker website. IIS is an install dependency. The guide tells admins to accept the default role services and does not name ASP.NET. Check whether ASP.NET is enabled on the host.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-claris-filemaker-server-windows"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.claris.com/en/server-installation-configuration-guide/content/enabling-iis-windows.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-esri-arcgis-web-adaptor-iis",
+      "analysis": {
+        "detail": "The IIS edition requires IIS on the web adaptor host. Setup stops until the required IIS components are enabled, so IIS is an install dependency. Esri help for 10.x releases lists ASP.NET among the required IIS components. The 12.0 component list was not retrieved. Esri also publishes separate Java editions that do not use IIS.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-esri-arcgis-web-adaptor-iis",
+          "versions": [
+            {
+              "version": "12.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://enterprise.arcgis.com/en/web-adaptor/12.0/install/iis/automatically-enable-iis-components.htm"
+        },
+        {
+          "title": "Esri help, mirrored copy (10.9.1)",
+          "url": "https://www.fairfaxcounty.gov/mercator/help/en/web-adaptor/10.9.1/install/iis/enable-iis-2016-components-server.htm"
+        },
+        {
+          "title": "Esri help, mirrored copy (Windows Server 2012)",
+          "url": "https://www.fairfaxcounty.gov/gisint1/help/en/web-adaptor/latest/install/iis/enable-iis-2012-components-server.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-ivanti-endpoint-security-server",
+      "analysis": {
+        "detail": "Ivanti requires IIS 7.0 or later on the server before installing Endpoint Security, so IIS is an install dependency. The page also lists .NET Framework as software the installer provides. It does not name the ASP.NET IIS feature. Check the server for ASP.NET.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-ivanti-endpoint-security-server",
+          "versions": [
+            {
+              "version": "8.6",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.ivanti.com/ht/help/en_US/IES/86/Server-Install/software-requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-ivanti-workspace-control-management-portal",
+      "analysis": {
+        "detail": "Install IIS 7.5 or later before installing the Management Portal, so IIS is an install dependency on the portal host. The page also requires .NET Framework 4.7.2. It does not name the ASP.NET IIS feature. Check the portal host for ASP.NET.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-ivanti-workspace-control-management-portal",
+          "versions": [
+            {
+              "version": "2024",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.ivanti.com/res/help/en_US/IWC/2024/API/Content/Prerequisites.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-ivanti-user-workspace-manager-server-products",
+      "analysis": {
+        "detail": "The installer installs IIS for the server products, so IIS is an install dependency. The IIS feature list includes ISAPI Extensions and IIS 6 Metabase Compatibility. ASP.NET is not in that list. .NET Framework 4.8 is listed separately. Management and Personalization Server need a manual BITS IIS extension step. Lower priority unless ASP.NET was enabled on the host.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-ivanti-user-workspace-manager-server-products",
+          "versions": [
+            {
+              "version": "2025",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.ivanti.com/ap/help/en_US/dtn/2025/Content/Install%20and%20Configure/Prerequisites.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-dynamics-365-business-central-web-server-components",
+      "analysis": {
+        "detail": "The on-premises web server components require IIS. Business Central Setup can install and configure the required IIS features, so IIS is an install dependency. Microsoft lists ASP.NET 4.x and .NET Extensibility 4.x among those features, even though the web server itself runs on ASP.NET Core. The ASP.NET 4.x feature makes the host a patching priority.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-dynamics-365-business-central-web-server-components"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/deployment/configure-iis"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-exchange-server-mailbox-role",
+      "analysis": {
+        "detail": "Mailbox role setup requires the IIS web server and specified IIS role services. Exchange Setup can add the Windows components, so IIS is an install dependency. Microsoft's prerequisite list includes Web-Asp-Net45 and NET-Framework-45-ASPNET. Edge Transport has separate prerequisites and does not list IIS. Honeypot operators reported NemesIIS attempts against Exchange and SharePoint.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-exchange-server-mailbox-role",
+          "versions": [
+            {
+              "version": "Subscription Edition",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/exchange/plan-and-deploy/prerequisites"
+        },
+        {
+          "title": "Third-party advisory",
+          "url": "https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-sharepoint-server",
+      "analysis": {
+        "detail": "The prerequisite installer adds the IIS web server role when missing, so IIS is an install dependency. Microsoft's manual feature list includes Web-Asp-Net45 and Web-Net-Ext45. SharePoint web applications use IIS site bindings. Earlier SharePoint versions use the same stack but were not verified here. Honeypot operators reported NemesIIS attempts against SharePoint.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-sharepoint-server",
+          "versions": [
+            {
+              "version": "Subscription Edition",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/sharepoint/install/software-requirements-for-sharepoint-servers-for-sharepoint-server-subscription-edition"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/en-us/sharepoint/administration/change-web-application-bindings"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-windows-server-update-services-server-role",
+      "analysis": {
+        "detail": "Installing the WSUS server role through Server Manager includes installation of IIS role services, so IIS is an install dependency. Microsoft's page names only the default web server configuration. Ethiack's NemesIIS write-up lists WSUS among Microsoft products built on ASP.NET Framework. Confirm against the Microsoft advisory.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-windows-server-update-services-server-role"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/1-install-the-wsus-server-role?tabs=server-manager"
+        },
+        {
+          "title": "Third-party advisory",
+          "url": "https://ethiack.com/info-hub/research/nemesiis-cve-2026-142748"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "named_in_third_party_advisory"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-progress-corticon-server-for-net-web-services",
+      "analysis": {
+        "detail": "IIS 10 hosts the .NET web services. Progress directs administrators to enable and configure IIS before setting up Corticon Server for .NET, so IIS is an install dependency. The page says IIS and its supporting .NET Framework need to be enabled. The linked IIS setup page was not retrieved, so the exact ASP.NET feature is unconfirmed.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-progress-corticon-server-for-net-web-services",
+          "versions": [
+            {
+              "version": "7.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.progress.com/bundle/corticon-web-services-7-1/page/topics/web-services/web-services-on-.net.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-solarwinds-engineer-s-toolset-for-the-web",
+      "analysis": {
+        "detail": "The web edition requires IIS 7.5 or later on its SolarWinds Platform server. If IIS is missing, the SolarWinds installer installs it, so IIS is an install dependency. The page lists .NET 4.8 but does not name the ASP.NET IIS feature. Check the platform server.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-solarwinds-engineer-s-toolset-for-the-web",
+          "versions": [
+            {
+              "version": "2026.4",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/ets-web/content/system_requirements/ets-web_2026-4_system_requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-solarwinds-storage-resource-monitor",
+      "analysis": {
+        "detail": "SolarWinds lists IIS as the web server requirement for installing this SRM release on the platform server, so IIS is an install dependency. The requirements list .NET 4.8 or later. The retrieved text does not name the ASP.NET IIS feature. Check the platform server.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-solarwinds-storage-resource-monitor",
+          "versions": [
+            {
+              "version": "2023.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/srm/content/system_requirements/srm_2023-2_system_requirements.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/srm/content/system_requirements/srm_2024-1_system_requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-lansweeper-lansweeper-classic-web-console",
+      "analysis": {
+        "detail": "Full IIS is an optional host for the web console. The documented default is IIS Express. If a customer selects IIS, they enable IIS before running the installer. IIS is not an install dependency in the default setup. The page does not name ASP.NET. Whether NemesIIS applies to IIS Express is not established.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-lansweeper-lansweeper-classic-web-console"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.lansweeper.com/classic/docs/install-iis-internet-information-services"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "2"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_deployment_option"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_if_full_iis_selected"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-sap-crystal-reports-server-oem-edition-unmanaged-report-application-server",
+      "analysis": {
+        "detail": "SAP documents IIS as a web tier for applications using the unmanaged RAS. The RAS runs as a Windows service and also works with supported J2EE web servers, so IIS is an optional deployment choice and not an install dependency. The ASP.NET feature was not verified.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-sap-crystal-reports-server-oem-edition-unmanaged-report-application-server",
+          "versions": [
+            {
+              "version": "2025",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.sap.com/doc/e0c09430b6f5423d8b5b50e5aa0bf89e/2025/en-US/5535cfc84a2d42f4ba14e2c106fba10a.pdf#page=4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "2"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_deployment_option"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "optional_web_tier"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-grafana-labs-grafana-behind-an-iis-reverse-proxy",
+      "analysis": {
+        "detail": "Grafana Labs documents IIS forwarding requests to Grafana with URL Rewrite and ARR. IIS is required for this proxy setup only. It is not an install dependency for Grafana, which runs separately. The tutorial does not require ASP.NET. A customer's IIS site may still have ASP.NET enabled, so check the proxy host.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-grafana-labs-grafana-behind-an-iis-reverse-proxy"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://grafana.com/tutorials/iis/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "2"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_deployment_option"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "optional_web_tier"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_required"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-jetbrains-teamcity-on-premises-behind-an-iis-reverse-proxy",
+      "analysis": {
+        "detail": "JetBrains documents build agents reaching TeamCity through an IIS reverse proxy. IIS is a dependency of that deployment choice and not of installing the TeamCity server. The ASP.NET feature was not verified. Check the proxy host.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-jetbrains-teamcity-on-premises-behind-an-iis-reverse-proxy"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://support.jetbrains.com/hc/en-us/articles/40039612374290-Artifact-publishing-fails-when-IIS-is-used-as-a-reverse-proxy"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "2"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_deployment_option"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "optional_web_tier"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-epicor-epicor-erp-application-server",
+      "analysis": {
+        "detail": "An ERP 10 administrator reported recycling IIS while troubleshooting a Pilot application server. Other users discussed its application pool. The thread leaves the installer prerequisite unverified. A vendor install guide exists, but its prerequisite chapter was not retrieved. Promote or close after reading it.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-epicor-epicor-erp-application-server",
+          "versions": [
+            {
+              "version": "10",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Community deployment report",
+          "url": "https://www.epiusers.help/t/the-server-is-not-responding-error-cannot-connect-to-application-server/114197"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "anecdotal_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-elastic-kibana-behind-an-iis-reverse-proxy",
+      "analysis": {
+        "detail": "An operator reported accessing Kibana 7.15 through IIS URL Rewrite. This documents a local proxy configuration. The report gives no evidence that Kibana setup required IIS.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-elastic-kibana-behind-an-iis-reverse-proxy",
+          "versions": [
+            {
+              "version": "7.15",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Community deployment report",
+          "url": "https://discuss.elastic.co/t/kibana-standard-security-and-reverse-proxy-requires-login-multiple-times/286404"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "anecdotal_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-office-online-server",
+      "analysis": {
+        "detail": "Microsoft's deployment guide installs the Web Server (IIS) role and ASP.NET features as prerequisites, so IIS is an install dependency. The feature list includes Web-Asp-Net45 and Web-ISAPI-Ext.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-office-online-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/officeonlineserver/deploy-office-online-server"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-dynamics-gp-web-components",
+      "analysis": {
+        "detail": "Microsoft lists IIS features as prerequisites for the Dynamics GP web components, so IIS is an install dependency. The list includes ASP.NET 4.5 under Application Development, plus Windows Authentication and Default Document.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-dynamics-gp-web-components"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/en-us/dynamics-gp/web-components/prerequisite-software"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-configuration-manager-iis-site-system-roles",
+      "analysis": {
+        "detail": "Several site system roles use IIS: distribution point, management point, software update point, enrollment point, enrollment proxy point, fallback status point and state migration point. IIS is an install dependency for those roles. The retrieved pages do not name the ASP.NET IIS features. The software update point also depends on WSUS, which installs IIS.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-configuration-manager-iis-site-system-roles"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://learn.microsoft.com/en-nz/intune/configmgr/core/plan-design/network/prepare-windows-servers"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://technet.microsoft.com/library/mt426625.aspx"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-progress-moveit-transfer",
+      "analysis": {
+        "detail": "Older Ipswitch release notes say MOVEit Transfer expects Microsoft ASP.NET via IIS for the web UI, so IIS is a dependency of the web UI. Current release notes were retrieved but the same line was not visible in the captured text. Verify against the installed version.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-progress-moveit-transfer"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.ipswitch.com/MOVEit/Transfer2019_1/ReleaseNotes/en/49302.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.progress.com/bundle/moveit-transfer-release-notes-2026/page/System-Requirements.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "2018 and 2019.1 state the IIS and ASP.NET dependency; 2023 and 2026 pages not confirmed"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-progress-ws-ftp-server",
+      "analysis": {
+        "detail": "Progress says the WS_FTP Server installer handles all prerequisites, including .NET and IIS. Release notes list IIS features such as Windows Authentication and ASP. That entry may mean classic ASP, not ASP.NET. Check which IIS features the installer enabled.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-progress-ws-ftp-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://Progress.com/resources/papers/ws-ftp-server-data-sheet"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.progress.com/bundle/wsftp-server-release-notes-2025/page/Software-Requirements.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "3"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_deployment_option"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "installer_handles_iis"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-veeam-backup-enterprise-manager-windows",
+      "analysis": {
+        "detail": "On Windows, Enterprise Manager installs web application pools into the local IIS web server. Veeam documentation for version 10 lists IIS 7.5 or later with ASP.NET 4.5 and .NET Extensibility 4.5. Setup can deploy missing IIS components, so IIS is an install dependency. Current documentation lists Application Request Routing and the ASP.NET Core Module. Check which features your version enabled.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-veeam-backup-enterprise-manager-windows"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://helpcenter.veeam.com/docs/backup/em/system_requirements.html?ver=100"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://helpcenter.veeam.com/docs/backup/em/system_requirements.html"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://helpcenter.veeam.com/docs/backup/em/em_components.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "ASP.NET 4.5 documented for 9.5 to 10; current release lists ARR and ASP.NET Core Module"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-connectwise-automate-server",
+      "analysis": {
+        "detail": "The installation prerequisites say Web Server (IIS) must be enabled and ASP.NET support for IIS must be enabled. IIS is an install dependency. The page words this as and/or, so confirm which applies to the web server role in the deployment.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-connectwise-automate-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.connectwise.com/ConnectWise_Automate/ConnectWise_Automate_Documentation/020/010/030"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "Automate 2021 and 2022+ install guide"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-kaseya-vsa-9-server",
+      "analysis": {
+        "detail": "Kaseya Server Setup checks IIS prerequisites, including URL Rewrite, Default Web Site as site 1, and the ASP.NET State Service. IIS is an install dependency. The ASP.NET State Service is a Windows service, so this does not confirm the ASP.NET IIS feature. Check the VSA host.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-kaseya-vsa-9-server",
+          "versions": [
+            {
+              "version": "9",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.vsa9.kaseya.com/help/Content/VSA/install/10450.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-delinea-secret-server-on-premises",
+      "analysis": {
+        "detail": "Secret Server on-premises needs IIS and .NET Framework 4.8 on the web server. The Delinea installer adds IIS and .NET features if they are missing, so IIS is an install dependency. Delinea's manual IIS steps list ASP.NET 4.x features.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-delinea-secret-server-on-premises"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.delinea.com/online-help/secret-server/setup/system-requirements/index.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.delinea.com/online-help/secret-server-11-7-x/setup/installation/iis/iis-install-manual/index.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-sitecore-experience-platform",
+      "analysis": {
+        "detail": "Sitecore XP requires IIS and .NET Framework 4.8, and it does not officially support IIS Express. Sitecore runs ASP.NET requests under an IIS application pool. IIS is a hosting requirement. Sitecore Identity needs the .NET 10 Hosting Bundle, which is a separate component.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-sitecore-experience-platform"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://doc.sitecore.com/xp/en/developers/105/guides/quick-installation-guide-for-a-developer-workstation/server-requirements.md"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://doc.sitecore.com/xp/en/developers/105/guides/installation-guide-for-the-xp-scaled-topology/server-requirements.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_hosting"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "XP 10.4 and 10.5 documentation"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-umbraco-cms-7-and-8",
+      "analysis": {
+        "detail": "Umbraco 7 and 8 are ASP.NET Framework applications hosted on IIS. Umbraco documents IIS 7 or later for version 7 and IIS 8 or later for version 8. IIS is a hosting requirement. Umbraco 9 and later run on ASP.NET Core and are a different case.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-umbraco-cms-7-and-8"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://our.umbraco.com/DOCUMENTATION/Fundamentals/Setup/Requirements/"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://umbraco.com/knowledge-base/umbraco-hosting/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_hosting"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "7.x and 8.x"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-kentico-cms-9-to-12",
+      "analysis": {
+        "detail": "Kentico's IIS guide lists ASP.NET 4.x, .NET Extensibility, ISAPI Extensions and ISAPI Filters as IIS features to enable before installing Kentico. IIS is an install dependency.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-kentico-cms-9-to-12"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.kentico.com/k12/installation/system-requirements/configuring-iis-for-the-installation-of-kentico"
+        },
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.kentico.com/k9/installation/server-and-hosting-requirements/configuring-iis-for-the-installation-of-kentico"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "9 to 12"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-progress-sitefinity-cms",
+      "analysis": {
+        "detail": "Sitefinity requires .NET Framework 4.8, IIS 10 or later in Integrated pipeline mode, and ASP.NET MVC 5. IIS is a hosting requirement for deployments to IIS. Sitefinity's ASP.NET Core Renderer is a separate option.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-progress-sitefinity-cms"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://www.progress.com/support/sitefinity-system-requirements"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_hosting"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-dnn-platform",
+      "analysis": {
+        "detail": "DNN Platform 10 needs the IIS feature enabled and .NET Framework 4.8 or later. Older DotNetNuke guidance says the product requires ASP.NET on IIS. IIS is a hosting requirement.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-dnn-platform"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.dnncommunity.org/content/getting-started/setup/requirements/index.html"
+        },
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://www.dnnsoftware.com/wiki/dotnetnuke-installation-prerequisites-work-in-progress"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_hosting"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-telerik-report-server-net-framework",
+      "analysis": {
+        "detail": "Report Server for .NET Framework requires IIS 7 or later and .NET Framework 4.6.2 or later. The MSI registers a website and application pool in IIS, so IIS is an install dependency. Telerik's feedback portal shows setup failing when IIS or its ASP.NET features are missing. The .NET edition runs on ASP.NET Core and is a different case.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-telerik-report-server-net-framework"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.telerik.com/report-server/implementer-guide/setup/system-requirements"
+        },
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://feedback.telerik.com/report-server/1356924-setup-failed-to-automatically-configure-iis-make-sure-asp-net-asp-net45-features-are-installed"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-devexpress-report-and-dashboard-server",
+      "analysis": {
+        "detail": "The administration site runs through IIS 7.0 or later and is built on .NET Framework 4.6.2 or later. DevExpress notes that ASP.NET must be registered with IIS on first-time IIS installs. IIS is a hosting requirement.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-devexpress-report-and-dashboard-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.devexpress.com/ReportServer/15366/product-information/system-requirements"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "confirmed_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_hosting"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-laserfiche-web-components",
+      "analysis": {
+        "detail": "Laserfiche Forms, the Workflow Web Service, Quick Fields Server and the web import services need IIS with ASP.NET 4.x features. The web client installer detects IIS, IIS 6 Metabase Compatibility, Windows Authentication and ASP.NET, and enables them, so IIS is an install dependency.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-laserfiche-web-components"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://doc.laserfiche.com/laserfiche.documentation/12/userguide/en-us/content/install-forms-iis-components.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://doc.laserfiche.com/laserfiche.documentation/12/userguide/en-us/content/install-repository-web-client.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://doc.laserfiche.com/laserfiche.documentation/12/userguide/en-us/content/install-lfqf-software-requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "versions 11 and 12"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-hyland-onbase-web-and-application-server",
+      "analysis": {
+        "detail": "Hyland says the OnBase Web Server and Application Server deliver content using IIS and ASP.NET. The 64-bit Application Server needs IIS with at least one website, so IIS is an install dependency. .NET Framework 4.7.2 or later is installed after IIS. The OnBase API Server uses the ASP.NET Core Hosting Bundle, which is a separate component.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-hyland-onbase-web-and-application-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://support.hyland.com/r/OnBase/Installation-Requirements/Foundation-23.1/Installation-Requirements/Application-Server/Notes-on-Dedicated-Server-Hardware"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://support.hyland.com/r/OnBase/Application-Server/English/Foundation-22.1/Application-Server/64-Bit-Application-Server-Installation/Overview"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://support.hyland.com/r/OnBase/Application-Server/English/Foundation-22.1/Application-Server/32-Bit-Application-Server-Installation/Requirements/Microsoft-.NET-Framework-Installation"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "Foundation 22.1 to 24.1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-keyfactor-acme-server",
+      "analysis": {
+        "detail": "IIS, the built-in ASP.NET and .NET Framework 4.7.2 or later must be installed before Keyfactor ACME. IIS is an install dependency. The ASP.NET Core Hosting Bundle is also required and is a separate component.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-keyfactor-acme-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://software.keyfactor.com/Guides/ACME/Content/ACME/Install-IIS.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-genesys-cic-web-administration",
+      "analysis": {
+        "detail": "Genesys's guide installs IIS and the ASP.NET 3.5 and 4.6 modules on Windows Server 2016 for the web administration tools. IIS is an install prerequisite per the guide. The guide is titled for the CIC web administrator, so confirm the exact product name.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-genesys-cic-web-administration"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.genesys.com/cic/mergedProjects/wh_tr/mergedProjects/wh_tr_web_administrator/desktop/win2016_install_iis_and_asp.net_modules.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-oracle-opera-5",
+      "analysis": {
+        "detail": "Oracle's OPERA 5 help installs the Web Server (IIS) role, ASP.NET and IIS 6 Management Compatibility as prerequisites. IIS is an install dependency.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-oracle-opera-5"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.oracle.com/cd/E53533_01/opera_5_5_1_0_core_help/installing_the_IIS_web_server.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "5.x help topics"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-oracle-epm-data-relationship-management",
+      "analysis": {
+        "detail": "Oracle's EPM 11.1.2 install notes say products that require IIS need it installed first. On Windows 2008, install the ASP role services first, and .NET 3.5 before Data Relationship Management. The installer installs .NET if it is not detected. Treat this as legacy and check the ASP.NET feature on the host.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-oracle-epm-data-relationship-management",
+          "versions": [
+            {
+              "version": "11.1.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.oracle.com/cd/E36352_01/epm.1112/epm_install_start_here_11121/ch06s03s02.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-oracle-health-sciences-crf-submit",
+      "analysis": {
+        "detail": "Oracle documents the IIS features required by the CRF Submit servers. The list includes ASP.NET 4.5, .NET Extensibility 4.5, ISAPI Extensions and ISAPI Filters. IIS is an install prerequisite. Confirm the product name against the documentation set (crfs-621).",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-oracle-health-sciences-crf-submit"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.oracle.com/health-sciences/crfs-621/system-requirements/217813.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-ivanti-automation-web-server",
+      "analysis": {
+        "detail": "Ivanti's getting started guide lists IIS 7.5 or later and the ASP.NET 4.5 features for the web server. IIS is an install prerequisite for the web components.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-ivanti-automation-web-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.ivanti.com/res/help/en_US/IA/2022/GS/GettingStarted/IA/Software.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.ivanti.com/res/help/en_US/IA/2024/GS/GettingStarted/IA/Software.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "2022 to 2024"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-sophos-safeguard-enterprise-server",
+      "analysis": {
+        "detail": "Sophos says IIS must be installed, with .NET Framework 4.5 and ASP.NET 4.5. On Windows Server 2012 the ASP.NET 4.5 role service must be installed. IIS is an install prerequisite. This is legacy documentation for version 8.3.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-sophos-safeguard-enterprise-server",
+          "versions": [
+            {
+              "version": "8.3",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.sophos.com/esg/sgn/8-3/admin/en-us/esg/SafeGuard-Enterprise/concepts/Installation_prerequisistes.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-infor-optiva-server",
+      "analysis": {
+        "detail": "Infor lists the IIS components required by the Optiva server, including ASP.NET 4.6 on Windows Server 2016 and ASP.NET 4.7 on Windows Server 2019. IIS is an install prerequisite.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-infor-optiva-server"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.infor.com/csplmproc/2023.x/en-us/optolh/optig/dmv1585847548744.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "2023.x documentation"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-johnson-controls-metasys-server-software",
+      "analysis": {
+        "detail": "The installation guide appendix lists Windows features needed by the software, including ASP.NET 4.5, ISAPI Extensions and IIS 6 Metabase Compatibility. IIS is an install prerequisite. The source is the NAE85 installation appendix for release 11.0, so confirm which Metasys components it covers. This is a building automation system.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-johnson-controls-metasys-server-software"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.johnsoncontrols.com/bas/r/Metasys/en-US/NAE85-Installation-and-Upgrade-Guide/11.0/Appendix-Windows-features-needed-by-the-software"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "release 11.0 appendix"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-nintex-k2",
+      "analysis": {
+        "detail": "Nintex's installation guides list Web Server (IIS) roles and ASP.NET 4.x features. The Setup Manager reports an error if IIS, IIS management tools or ASP.NET are not detected, so IIS is an install dependency.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-nintex-k2"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://help.nintex.com/en-US/k2five/icg/5.3/Content/Plan/WinSvrRolesFeatures.htm"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://help.nintex.com/en-US/nintexautomation/icg/5.8/Content/Plan/WinSvrRolesFeatures.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "K2 five 5.3 and Nintex Automation 5.8"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-bentley-assetwise-connect-edition",
+      "analysis": {
+        "detail": "Bentley's implementation guide says IIS must be installed and ASP.NET must be enabled, along with WCF HTTP Activation. IIS is an install prerequisite.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-bentley-assetwise-connect-edition"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://docs.bentley.com/LiveContent/web/AssetWise%20CONNECT%20Edition%20Implementation%20Guide%20WebHelp-v2/en/GUID-9131F005-126A-460B-BBC1-162D2CEFFA99.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-hyland-web-vna",
+      "analysis": {
+        "detail": "The technical specifications list Microsoft IIS 7.0, 8.5 or 10 with .NET 4.6.1 or later. The IIS role list includes ASP.NET and ASP.NET 4.6 on Windows Server 2016. IIS is an install prerequisite. This is legacy documentation for version 1.5.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-hyland-web-vna",
+          "versions": [
+            {
+              "version": "1.5",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.hyland.com/WVNA/en_US/1.5/Print/Web_VNA_Technical_Specifications_1.5.x.pdf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "required_by_vendor_doc"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-solarwinds-enterprise-operations-console",
+      "analysis": {
+        "detail": "EOC requires IIS 8.5 or later, and the SolarWinds installer installs it, so IIS is an install dependency. The page lists .NET 4.8. It does not name the ASP.NET IIS feature. Check the EOC server.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-solarwinds-enterprise-operations-console",
+          "versions": [
+            {
+              "version": "2023.2",
+              "status": "affected"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://documentation.solarwinds.com/en/success_center/eoc/content/system_requirements/eoc_2023-2_system_requirements.htm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "required_for_named_role"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "not_stated"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P2"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-cyberark-password-vault-web-access",
+      "analysis": {
+        "detail": "Entrust's integration guide for CyberArk lists IIS 7.5 or higher, ASP.NET 4.6 or higher and IIS 6 Metabase Compatibility for the components server that hosts PVWA. Training material calls PVWA an IIS web application. This is partner documentation, not CyberArk's own prerequisite page. Promote to affected once the CyberArk page is retrieved.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-cyberark-password-vault-web-access",
+          "versions": [
+            {
+              "version": "unknown",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Partner documentation",
+          "url": "https://nshielddocs.entrust.com/interops-docs/cyberark-pas/cyberark-deployment.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "partner_documentation"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-optimizely-cms-11-and-earlier",
+      "analysis": {
+        "detail": "Optimizely documents CMS 11 and earlier on .NET Framework 4.6.1 or later, with ASP.NET WebForms support. The captured text does not mention IIS. Promote after confirming the hosting requirements. CMS 12 and later run on ASP.NET Core and are a different case.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-optimizely-cms-11-and-earlier",
+          "versions": [
+            {
+              "version": "unknown",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation (older release)",
+          "url": "https://docs.developers.optimizely.com/content-management-system/v11.0.0-cms/docs/system-requirements-for-optimizely"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "vendor_doc_without_iis"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-microsoft-remote-desktop-web-access",
+      "analysis": {
+        "detail": "Ethiack's NemesIIS write-up lists RD Web Access among Microsoft products built on ASP.NET Framework. Microsoft's role documentation was not retrieved in this pass. Promote after confirming with Microsoft documentation.",
+        "lastUpdated": "2026-12-09T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-microsoft-remote-desktop-web-access",
+          "versions": [
+            {
+              "version": "unknown",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Third-party advisory",
+          "url": "https://ethiack.com/info-hub/research/nemesiis-cve-2026-142748"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "third_party_advisory_only"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "named_in_third_party_advisory"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P4"
+        }
+      ]
+    }
+  ]
+}
