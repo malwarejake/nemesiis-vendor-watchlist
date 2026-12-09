@@ -198,14 +198,13 @@ jq -r '
 
 ## Known limits
 
-- **Round 1 only.** Coverage is broad, not complete. Absence from this list does not mean a product avoids IIS.
+- **Obviously Incomplete.** Coverage is broad, not complete. Absence from this list does not mean a product avoids IIS.
 - **Older documentation.** MOVEit (2018 and 2019.1), Veeam Enterprise Manager (v10), Sophos SafeGuard 8.3, Hyland Web VNA 1.5 and Oracle EPM 11.1.2 rely on older release docs. Check the version you run.
 - **Third-party evidence.** WSUS and RD Web Access ASP.NET status rests on a third-party write-up (Ethiack). Confirm against Microsoft documentation.
 - **Esri.** ASP.NET evidence for ArcGIS Web Adaptor comes from 10.x help pages. The 12.0 component list was not retrieved.
 - **Inferred names.** The Genesys, Oracle CRF Submit and Johnson Controls Metasys product names come from documentation titles. Confirm the product before acting.
 - **Lansweeper.** Whether IIS Express is affected is unresolved.
 - **No product identifiers.** CPE and purl values are omitted until they can be checked against NVD.
-- **Schema check.** The file passed script checks for references, states, version statuses and unique IDs. It has not been run through the official CycloneDX schema validator.
 
 ## Not yet researched
 
