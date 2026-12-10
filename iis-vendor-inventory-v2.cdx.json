@@ -1095,6 +1095,38 @@
           "value": "eSchoolPLUS; eSP; SunGard K-12 eSchoolPLUS; SunGard Public Sector eSchoolPLUS"
         }
       ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-click-studios-passwordstate",
+      "supplier": {
+        "name": "Click Studios"
+      },
+      "name": "Passwordstate web server and App Server",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://www.clickstudios.com.au/docs/installation/passwordstate-installation/"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.clickstudios.com.au/docs/installation/passwordstate-app-server-installation/"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.clickstudios.com.au/docs/installation/passwordstate-app-server-installation/installing-the-app-server.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "Click Studios Passwordstate; Passwordstate App Server; Passwordstate Self Destruct Messages portal"
+        },
+        {
+          "name": "iis-inventory:versions-documented",
+          "value": "App Server: Passwordstate 10 or above. Web server requirements page states no version."
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -1443,6 +1475,13 @@
     },
     {
       "ref": "product-powerschool-eschoolplus",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-click-studios-passwordstate",
       "dependsOn": [
         "platform-microsoft-iis",
         "framework-aspnet-framework-systemweb"
@@ -5609,6 +5648,82 @@
         {
           "name": "iis-inventory:aspnet-framework",
           "value": "named_in_third_party_advisory"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-click-studios-passwordstate",
+      "analysis": {
+        "detail": "Click Studios lists Internet Information Services under web server requirements, installed as part of the Passwordstate installation, so IIS is an install dependency. The separate App Server installer (used by the mobile app, browser extensions and Self Destruct messages) also sets up an IIS website. The only runtime either page requires is .NET Framework 4.8.1, and the docs cover encrypting the site's web.config, so the IIS-hosted application is ASP.NET on .NET Framework. The vendor pages do not name the ASP.NET 4.x IIS feature explicitly.",
+        "lastUpdated": "2026-12-10T00:00:00Z",
+        "response": [
+          "update"
+        ]
+      },
+      "affects": [
+        {
+          "ref": "product-click-studios-passwordstate"
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Vendor documentation",
+          "url": "https://www.clickstudios.com.au/docs/installation/passwordstate-installation/"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://www.clickstudios.com.au/docs/installation/passwordstate-app-server-installation/"
+        },
+        {
+          "title": "Vendor documentation",
+          "url": "https://www.clickstudios.com.au/docs/installation/passwordstate-app-server-installation/installing-the-app-server.html"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "affected"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "1"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "required_for_setup"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "installer_handles_iis"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "application_is_aspnet_framework"
         },
         {
           "name": "iis-inventory:nemesiis-priority",

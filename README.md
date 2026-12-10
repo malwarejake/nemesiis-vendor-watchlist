@@ -2,7 +2,7 @@
 
 A CycloneDX 1.6 catalog of vendor software that uses, or requires, Microsoft IIS. Each product has a VEX record against CVE-2026-142748. The goal is to help you find affected software in client environments faster than vulnerability scanners update.
 
-**Status:** round 1 of research, assessed 2026-12-09, updated 2026-12-10. 56 products. 49 `affected`, 7 `in_triage`.
+**Status:** round 1 of research, assessed 2026-12-09, updated 2026-12-10. 57 products. 50 `affected`, 7 `in_triage`.
 
 This is a catalog of product roles and configurations. It is not an asset inventory and it does not prove any specific host is vulnerable.
 
@@ -45,7 +45,7 @@ Start with P1 and the Microsoft roles. Honeypot operators reported attempts agai
 
 | Tier | Meaning | Count |
 | --- | --- | --- |
-| P1 | Vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application, or a credible report of in-the-wild compromise exists. Check these hosts first | 34 |
+| P1 | Vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application, or a credible report of in-the-wild compromise exists. Check these hosts first | 35 |
 | P2 | IIS is documented as required. The ASP.NET feature is not stated in the retrieved text. Check the host | 11 |
 | P3 | IIS is optional or proxy-only, or the installer feature list excludes ASP.NET. Lower priority, still check the host | 6 |
 | P4 | Anecdotal, partner-only, or no IIS mention. Triage before acting | 5 |
@@ -65,6 +65,7 @@ Start with P1 and the Microsoft roles. Honeypot operators reported attempts agai
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Bentley | AssetWise CONNECT Edition | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.bentley.com/LiveContent/web/AssetWise%20CONNECT%20Edition%20Implementation%20Guide%20WebHelp-v2/en/GUID-9131F005-126A-460B-BBC1-162D2CEFFA99.html) |
 | Citrix | StoreFront | n/a | Required by installer or role | Enabled by installer | 1 | affected | [docs](https://docs.citrix.com/en-us/storefront/current-release/storefront%E2%84%A2-current-release.pdf#page=366) |
+| Click Studios | Passwordstate web server and App Server | n/a | Installer enables it | App is ASP.NET Framework | 1 | affected | [docs](https://www.clickstudios.com.au/docs/installation/passwordstate-installation/) |
 | ConnectWise | Automate server | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.connectwise.com/ConnectWise_Automate/ConnectWise_Automate_Documentation/020/010/030) |
 | Delinea | Secret Server (on-premises) | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.delinea.com/online-help/secret-server/setup/system-requirements/index.htm) |
 | DevExpress | Report and Dashboard Server | n/a | Required for hosting | App is ASP.NET Framework | 1 | affected | [docs](https://docs.devexpress.com/ReportServer/15366/product-information/system-requirements) |
@@ -206,6 +207,7 @@ jq -r '
 - **PowerSchool.** eFinancePlus and eSchoolPlus are P1 on a single social media report of three compromised servers. PowerSchool documentation is behind customer login and was not reviewed, so both stay `in_triage` at evidence tier 4 until a customer or host confirms IIS and ASP.NET Framework.
 - **Esri.** ASP.NET evidence for ArcGIS Web Adaptor comes from 10.x help pages. The 12.0 component list was not retrieved.
 - **Inferred names.** The Genesys, Oracle CRF Submit and Johnson Controls Metasys product names come from documentation titles. Confirm the product before acting.
+- **Passwordstate.** Click Studios documents IIS and .NET Framework 4.8.1 but does not name the ASP.NET 4.x IIS feature. The ASP.NET Framework status is inferred from the runtime and web.config. Check the host.
 - **Lansweeper.** Whether IIS Express is affected is unresolved.
 - **No product identifiers.** CPE and purl values are omitted until they can be checked against NVD.
 
