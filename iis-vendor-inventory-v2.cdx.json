@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:fefc1f2e-ef36-4152-b2a8-d951d7822b9f",
-  "version": 2,
+  "version": 3,
   "metadata": {
-    "timestamp": "2026-12-09T00:00:00Z",
+    "timestamp": "2026-12-10T00:00:00Z",
     "properties": [
       {
         "name": "iis-inventory:assessment-date",
@@ -33,7 +33,7 @@
       },
       {
         "name": "iis-inventory:nemesiis-priority-definition",
-        "value": "P1: vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application. Check these hosts first. P2: IIS is documented as required, ASP.NET feature not stated in the retrieved text. Check the host. P3: IIS is optional or proxy-only, or the installer feature list excludes ASP.NET. Lower, still check the host. P4: anecdotal, partner-only, or no IIS mention. Triage."
+        "value": "P1: vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application, or a credible report of in-the-wild compromise exists. Check these hosts first. P2: IIS is documented as required, ASP.NET feature not stated in the retrieved text. Check the host. P3: IIS is optional or proxy-only, or the installer feature list excludes ASP.NET. Lower, still check the host. P4: anecdotal, partner-only, or no IIS mention. Triage."
       },
       {
         "name": "iis-inventory:evidence-tier-definition",
@@ -1053,6 +1053,48 @@
           "value": "RD Web; RDWeb"
         }
       ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-powerschool-efinanceplus",
+      "supplier": {
+        "name": "PowerSchool"
+      },
+      "name": "eFinancePlus",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://x.com/N805DN/status/2130862224553988197",
+          "comment": "Third-party social media report. Vendor documentation is behind customer login."
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "eFinance Plus; SunGard K-12 eFinancePLUS; SunGard Public Sector eFinancePLUS"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "product-powerschool-eschoolplus",
+      "supplier": {
+        "name": "PowerSchool"
+      },
+      "name": "eSchoolPlus",
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://x.com/N805DN/status/2130862224553988197",
+          "comment": "Third-party social media report. Vendor documentation is behind customer login."
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:aliases",
+          "value": "eSchoolPLUS; eSP; SunGard K-12 eSchoolPLUS; SunGard Public Sector eSchoolPLUS"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -1390,6 +1432,20 @@
       "ref": "product-solarwinds-enterprise-operations-console",
       "dependsOn": [
         "platform-microsoft-iis"
+      ]
+    },
+    {
+      "ref": "product-powerschool-efinanceplus",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
+      ]
+    },
+    {
+      "ref": "product-powerschool-eschoolplus",
+      "dependsOn": [
+        "platform-microsoft-iis",
+        "framework-aspnet-framework-systemweb"
       ]
     }
   ],
@@ -5413,6 +5469,150 @@
         {
           "name": "iis-inventory:nemesiis-priority",
           "value": "P4"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-powerschool-efinanceplus",
+      "analysis": {
+        "detail": "PowerSchool eFinancePlus (school district finance, HR and payroll, formerly a SunGard K-12 product) is reported to run as an ASP.NET Framework application on IIS. The only source is a third-party post on X claiming three compromised servers. PowerSchool publishes its install documentation only behind customer login, so whether IIS is an install dependency was not confirmed from vendor documentation. Ranked P1 on the strength of the exploitation report. Promote to affected after confirming against PowerSchool documentation or a host.",
+        "lastUpdated": "2026-12-10T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-powerschool-efinanceplus",
+          "versions": [
+            {
+              "version": "unknown",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Third-party report (X)",
+          "url": "https://x.com/N805DN/status/2130862224553988197"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "anecdotal_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "named_in_third_party_advisory"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "source": {
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+      },
+      "description": "NemesIIS. Code injection (CWE-94) in the ASP.NET runtime compilation pipeline of .NET Framework. An unauthenticated attacker can run code through a crafted request path on an IIS server with ASP.NET enabled.",
+      "cwes": [
+        94
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "Microsoft Security Response Center"
+          },
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv31"
+        }
+      ],
+      "published": "2026-12-08T00:00:00Z",
+      "recommendation": "Install the December 8, 2026 .NET Framework security update on every Windows host that runs IIS with ASP.NET, then restart. Use WAF rules only as a stopgap.",
+      "bom-ref": "vex-powerschool-eschoolplus",
+      "analysis": {
+        "detail": "PowerSchool eSchoolPlus (student information system, formerly a SunGard K-12 product) is reported to run as an ASP.NET Framework application on IIS. The only source is a third-party post on X claiming three compromised servers. PowerSchool publishes its install documentation only behind customer login, so whether IIS is an install dependency was not confirmed from vendor documentation. Ranked P1 on the strength of the exploitation report. Promote to affected after confirming against PowerSchool documentation or a host.",
+        "lastUpdated": "2026-12-10T00:00:00Z",
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "product-powerschool-eschoolplus",
+          "versions": [
+            {
+              "version": "unknown",
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "advisories": [
+        {
+          "title": "Third-party report (X)",
+          "url": "https://x.com/N805DN/status/2130862224553988197"
+        }
+      ],
+      "properties": [
+        {
+          "name": "iis-inventory:state",
+          "value": "in_triage"
+        },
+        {
+          "name": "iis-inventory:evidence-tier",
+          "value": "4"
+        },
+        {
+          "name": "iis-inventory:category",
+          "value": "anecdotal_use"
+        },
+        {
+          "name": "iis-inventory:install-dependency",
+          "value": "unverified"
+        },
+        {
+          "name": "iis-inventory:aspnet-framework",
+          "value": "named_in_third_party_advisory"
+        },
+        {
+          "name": "iis-inventory:nemesiis-priority",
+          "value": "P1"
         }
       ]
     }

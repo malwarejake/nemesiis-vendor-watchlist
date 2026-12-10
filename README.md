@@ -2,7 +2,7 @@
 
 A CycloneDX 1.6 catalog of vendor software that uses, or requires, Microsoft IIS. Each product has a VEX record against CVE-2026-142748. The goal is to help you find affected software in client environments faster than vulnerability scanners update.
 
-**Status:** round 1 of research, assessed 2026-12-09. 54 products. 49 `affected`, 5 `in_triage`.
+**Status:** round 1 of research, assessed 2026-12-09, updated 2026-12-10. 56 products. 49 `affected`, 7 `in_triage`.
 
 This is a catalog of product roles and configurations. It is not an asset inventory and it does not prove any specific host is vulnerable.
 
@@ -45,7 +45,7 @@ Start with P1 and the Microsoft roles. Honeypot operators reported attempts agai
 
 | Tier | Meaning | Count |
 | --- | --- | --- |
-| P1 | Vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application. Check these hosts first | 32 |
+| P1 | Vendor documents IIS plus the ASP.NET Framework feature, or the product is an ASP.NET Framework application, or a credible report of in-the-wild compromise exists. Check these hosts first | 34 |
 | P2 | IIS is documented as required. The ASP.NET feature is not stated in the retrieved text. Check the host | 11 |
 | P3 | IIS is optional or proxy-only, or the installer feature list excludes ASP.NET. Lower priority, still check the host | 6 |
 | P4 | Anecdotal, partner-only, or no IIS mention. Triage before acting | 5 |
@@ -88,6 +88,8 @@ Start with P1 and the Microsoft roles. Honeypot operators reported attempts agai
 | Nintex | K2 and Nintex Automation (on-premises) | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://help.nintex.com/en-US/k2five/icg/5.3/Content/Plan/WinSvrRolesFeatures.htm) |
 | Oracle | Health Sciences CRF Submit servers | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.oracle.com/health-sciences/crfs-621/system-requirements/217813.htm) |
 | Oracle | OPERA 5 property management | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.oracle.com/cd/E53533_01/opera_5_5_1_0_core_help/installing_the_IIS_web_server.htm) |
+| PowerSchool | eFinancePlus | n/a | Unverified | Reported by third party | 4 | in_triage | [X post](https://x.com/N805DN/status/2130862224553988197) |
+| PowerSchool | eSchoolPlus | n/a | Unverified | Reported by third party | 4 | in_triage | [X post](https://x.com/N805DN/status/2130862224553988197) |
 | Progress | MOVEit Transfer | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.ipswitch.com/MOVEit/Transfer2019_1/ReleaseNotes/en/49302.htm) |
 | Progress | Sitefinity CMS | n/a | Required for hosting | App is ASP.NET Framework | 1 | affected | [docs](https://www.progress.com/support/sitefinity-system-requirements) |
 | Progress | Telerik Report Server (.NET Framework edition) | n/a | Required by installer or role | Required (vendor doc) | 1 | affected | [docs](https://docs.telerik.com/report-server/implementer-guide/setup/system-requirements) |
@@ -201,6 +203,7 @@ jq -r '
 - **Obviously Incomplete.** Coverage is broad, not complete. Absence from this list does not mean a product avoids IIS.
 - **Older documentation.** MOVEit (2018 and 2019.1), Veeam Enterprise Manager (v10), Sophos SafeGuard 8.3, Hyland Web VNA 1.5 and Oracle EPM 11.1.2 rely on older release docs. Check the version you run.
 - **Third-party evidence.** WSUS and RD Web Access ASP.NET status rests on a third-party write-up (Ethiack). Confirm against Microsoft documentation.
+- **PowerSchool.** eFinancePlus and eSchoolPlus are P1 on a single social media report of three compromised servers. PowerSchool documentation is behind customer login and was not reviewed, so both stay `in_triage` at evidence tier 4 until a customer or host confirms IIS and ASP.NET Framework.
 - **Esri.** ASP.NET evidence for ArcGIS Web Adaptor comes from 10.x help pages. The 12.0 component list was not retrieved.
 - **Inferred names.** The Genesys, Oracle CRF Submit and Johnson Controls Metasys product names come from documentation titles. Confirm the product before acting.
 - **Lansweeper.** Whether IIS Express is affected is unresolved.
