@@ -59,7 +59,7 @@ Start with P1 and the Microsoft roles. Honeypot operators reported attempts agai
 | 3 | Vendor documentation or marketing shows IIS handled by the installer |
 | 4 | Forum, partner or third-party report |
 
-## P1: IIS plus ASP.NET Framework documented
+## P1: IIS plus ASP.NET Framework documented, or credible report of exploitation
 
 | Vendor | Product | Version | IIS relationship | ASP.NET Framework | Tier | State | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
